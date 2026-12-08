@@ -56,6 +56,10 @@ details .lrow{margin-top:10px;flex-wrap:wrap}
 .tw{width:64px;height:64px;border-radius:8px;background:#efe5da;position:relative;overflow:hidden;border:1px solid var(--line)}
 .tw img{width:100%;height:100%;object-fit:cover;display:block}
 .tw.bad{border-color:var(--bad)}
+.pub{margin:12px 0 0;padding:10px 12px;border-radius:8px;font-size:14px;background:#eef6ee;color:#1f5130}
+.pub.no{background:#fff0f0;color:var(--bad)}
+.pub:empty{display:none}
+.ie{grid-column:1/-1;margin:-4px 0 0;color:var(--bad);font-size:13px}
 .tw.bad::after{content:"Lỗi";position:absolute;inset:0;display:grid;place-items:center;color:var(--bad);font-size:13px;font-weight:600;background:#fff0f0}
 .alb{display:flex;flex-wrap:wrap;gap:8px;margin-top:10px}
 .steps{margin:0 0 14px;padding-left:20px;color:var(--mut);font-size:14px}
@@ -86,6 +90,7 @@ details .lrow{margin-top:10px;flex-wrap:wrap}
   <div class="lrow" style="flex-wrap:wrap"><button class="btn line" type="button" data-q="?nha=trai">Sao chép link khách nhà trai</button><button class="btn line" type="button" data-q="?nha=gai">Sao chép link khách nhà gái</button></div>
   <p class="help" style="margin-top:12px">Link này hiện thiệp <b>đã đăng</b>. Mọi thay đổi bên dưới tự lưu nháp trên máy; muốn khách thấy bản mới thì: <b>1.</b> bấm <b>Sao chép nội dung thiệp</b>, <b>2.</b> bấm <b>Mở thiep.json trên GitHub</b>, bấm vào ô nội dung, chọn hết (Ctrl+A / ⌘+A), dán (Ctrl+V / ⌘+V), rồi bấm <b>Commit changes</b>. Khoảng 1 phút sau link tự cập nhật.</p>
   <div class="lrow" style="flex-wrap:wrap"><button class="btn" type="button" id="dl">Sao chép nội dung thiệp</button><a class="btn line" id="up" target="_blank" rel="noopener">Mở thiep.json trên GitHub ↗</a></div>
+  <p class="pub" id="pubst"></p>
   <p class="meta"><span id="saved"></span> <b id="msg" role="status"></b></p>
   <details>
    <summary>Link xem thử bản đang sửa (dùng được ngay, không cần đăng)</summary>
@@ -259,22 +264,33 @@ const read=()=>{const d={};
  for(const k in LISTS)d[k]=[...$('#'+k).children].map(r=>Object.fromEntries(LISTS[k].map(f=>[f,r.querySelector(`[data-f="${f}"]`).value.trim()])));
  return d};
 
-const thumb=(img,u)=>{const w=img.parentNode,s=imgUrl(u);w.classList.remove('bad');
- img.onerror=()=>{const f=imgFallback(u);if(f&&img.src!==f)img.src=f;else w.classList.add('bad')};
- if(s){if(img.src!==s)img.src=s}else img.removeAttribute('src')};
+// ảnh lỗi thì nói rõ vì sao, ngay dưới ô nhập (hoặc dưới ô album)
+const why=u=>/drive\.google\.com\/drive\/(u\/\d+\/)?folders\//.test(u)?'Đây là link thư mục. Hãy mở từng ảnh trên Drive rồi lấy link của chính ảnh đó.'
+ :/photos\.(app\.goo\.gl|google\.com)/.test(u)?'Link Google Photos không dùng được. Hãy tải ảnh lên Google Drive rồi lấy link ảnh.'
+ :!imgUrl(u)?'Đây không phải link ảnh.':'Không mở được ảnh. Kiểm tra ảnh đã chia sẻ “Bất kỳ ai có đường liên kết” chưa.';
+const note=(w,t)=>{const row=w.closest('.im'),box=row||$('#alb'),nx=box.nextElementSibling;
+ let m=row?row.querySelector('.ie'):nx?.matches('.ie')?nx:null;
+ if(!t){if(m&&!box.querySelector('.tw.bad'))m.remove();return}
+ if(!m){m=document.createElement('p');m.className='ie';row?row.append(m):box.after(m)}m.textContent=t};
+const thumb=(img,u)=>{const w=img.parentNode,s=imgUrl(u);w.classList.remove('bad');img.referrerPolicy='no-referrer';
+ img.onerror=()=>{const f=imgFallback(u);if(f&&img.src!==f)img.src=f;else{w.classList.add('bad');note(w,why(u))}};
+ img.onload=()=>note(w,'');
+ if(s){if(img.src!==s)img.src=s;else if(img.complete&&img.naturalWidth)note(w,'')}else{img.removeAttribute('src');note(w,u?why(u):'')}};
 const thumbs=()=>{
  $$('.im').forEach(r=>thumb(r.querySelector('img'),r.querySelector('input').value));
  const al=$('[name="img.album"]').value.split(/\s+/).filter(Boolean);
  if($('#alb').childElementCount!==al.length)$('#alb').innerHTML=al.map(()=>'<span class="tw"><img alt=""></span>').join('');
  $$('#alb img').forEach((im,i)=>thumb(im,al[i]))};
 
-let tm;
+let tm,PUB=null;
 const update=()=>{clearTimeout(tm);tm=setTimeout(async()=>{
  const d=read();
  try{localStorage.setItem(KEY,JSON.stringify(d));$('#saved').textContent='Đã lưu nháp lúc '+new Date().toLocaleTimeString('vi-VN',{hour:'2-digit',minute:'2-digit'})}
  catch(e){$('#saved').textContent='Trình duyệt không cho lưu nháp'}
  const link=base+'#'+await encodeWedding(d);
  const look=pv+link.slice(base.length);
+ if(PUB!==null){const same=PUB===canon(d);$('#pubst').className='pub'+(same?'':' no');
+  $('#pubst').textContent=same?'✓ Khách đang thấy đúng bản này.':'● Bản đang sửa CHƯA đăng: link gửi khách vẫn hiện bản cũ. Làm 2 bước bên dưới để đăng (đăng xong đợi 1–2 phút rồi tải lại trang này).'}
  $('#link').value=link;$('#open').href=look;$('#len').textContent=link.length.toLocaleString('vi-VN')+' ký tự';
  const fr=$('#pv');if(wide.matches&&fr.dataset.src!==look){fr.dataset.src=look;fr.src=look}
 },300)};
@@ -306,7 +322,12 @@ $('#reset').onclick=()=>{if(confirm('Xoá nháp hiện tại và bắt đầu l�
 let start=null;
 try{start=JSON.parse(localStorage.getItem(KEY))}catch(e){}
 // máy này chưa có nháp thì mở bản đang đăng (thiep.json)
-(start?Promise.resolve(start):fetch('thiep.json',{cache:'no-cache'}).then(r=>r.ok?r.json():null).catch(()=>null)).then(d=>fill(d||SAMPLE));
+const pubP=fetch('thiep.json',{cache:'no-cache'}).then(r=>r.ok?r.json():null).catch(()=>null);
+(start?Promise.resolve(start):pubP).then(d=>fill(d||SAMPLE));
+// so bản đang sửa với bản đã đăng (bỏ ô trống, không tính thứ tự) để báo khách đang thấy bản nào
+const prune=v=>Array.isArray(v)?v.map(prune):v&&typeof v==='object'?Object.fromEntries(Object.entries(v).map(([k,x])=>[k,prune(x)]).filter(([,x])=>x!==''&&x!=null&&!(typeof x==='object'&&!Object.keys(x).length)).sort()):v;
+const canon=d=>JSON.stringify(prune(norm(d)));
+pubP.then(d=>{PUB=d?canon(d):'';update()});
 }
 </script>
 </body>
