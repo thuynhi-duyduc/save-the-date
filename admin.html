@@ -82,6 +82,8 @@ details .lrow{margin-top:10px;flex-wrap:wrap}
  <section class="card">
   <h2>Link gửi khách</h2>
   <div class="lrow"><input id="short" readonly aria-label="Link gửi khách"><button class="btn copy" type="button">Sao chép</button></div>
+  <p class="help" style="margin:12px 0 8px">Link trên hiện cả tiệc nhà trai và nhà gái. Muốn khách chỉ thấy tiệc của một bên thì gửi link riêng:</p>
+  <div class="lrow" style="flex-wrap:wrap"><button class="btn line" type="button" data-q="?nha=trai">Sao chép link khách nhà trai</button><button class="btn line" type="button" data-q="?nha=gai">Sao chép link khách nhà gái</button></div>
   <p class="help" style="margin-top:12px">Link này hiện thiệp <b>đã đăng</b>. Mọi thay đổi bên dưới tự lưu nháp trên máy; muốn khách thấy bản mới thì: <b>1.</b> bấm <b>Sao chép nội dung thiệp</b>, <b>2.</b> bấm <b>Mở thiep.json trên GitHub</b>, bấm vào ô nội dung, chọn hết (Ctrl+A / ⌘+A), dán (Ctrl+V / ⌘+V), rồi bấm <b>Commit changes</b>. Khoảng 1 phút sau link tự cập nhật.</p>
   <div class="lrow" style="flex-wrap:wrap"><button class="btn" type="button" id="dl">Sao chép nội dung thiệp</button><a class="btn line" id="up" target="_blank" rel="noopener">Mở thiep.json trên GitHub ↗</a></div>
   <p class="meta"><span id="saved"></span> <b id="msg" role="status"></b></p>
@@ -110,13 +112,26 @@ details .lrow{margin-top:10px;flex-wrap:wrap}
 
  <section class="card">
   <h2>Tiệc cưới</h2>
+  <p class="help">Hai họ tổ chức khác ngày thì điền cả hai bên; tiệc nào sớm hơn hiện trước trên thiệp. Bên nào để trống ngày và địa điểm thì thiệp ẩn bên đó. Link Google Maps để trống thì thiệp tự tìm theo địa chỉ.</p>
   <div class="g2">
-   <label>Ngày giờ tiệc<input type="datetime-local" name="at"></label>
-   <label>Giờ đón khách<input type="time" name="welcome"></label>
-   <label class="w">Ngày âm lịch<input name="lunar" placeholder="Tức ngày 19 tháng 11 năm Bính Ngọ"></label>
-   <label>Tên nhà hàng / nơi tổ chức<input name="venue"></label>
-   <label>Địa chỉ<input name="addr"></label>
-   <label class="w">Link Google Maps (tuỳ chọn, để trống thì tìm theo địa chỉ)<input name="map" inputmode="url" placeholder="https://maps.app.goo.gl/..."></label>
+   <div><h3>Nhà trai</h3><div class="g2">
+    <label class="w">Tên tiệc<input name="tiec.g.t" placeholder="Tiệc Thành Hôn"></label>
+    <label>Ngày giờ tiệc<input type="datetime-local" name="tiec.g.at"></label>
+    <label>Giờ đón khách<input type="time" name="tiec.g.welcome"></label>
+    <label class="w">Ngày âm lịch<input name="tiec.g.lunar" placeholder="Tức ngày ... tháng ... năm ..."></label>
+    <label class="w">Tên nhà hàng / nơi tổ chức<input name="tiec.g.venue" placeholder="Nhà hàng ..."></label>
+    <label class="w">Địa chỉ<input name="tiec.g.addr"></label>
+    <label class="w">Link Google Maps (tuỳ chọn)<input name="tiec.g.map" inputmode="url" placeholder="https://maps.app.goo.gl/..."></label>
+   </div></div>
+   <div><h3>Nhà gái</h3><div class="g2">
+    <label class="w">Tên tiệc<input name="tiec.b.t" placeholder="Tiệc Vu Quy"></label>
+    <label>Ngày giờ tiệc<input type="datetime-local" name="tiec.b.at"></label>
+    <label>Giờ đón khách<input type="time" name="tiec.b.welcome"></label>
+    <label class="w">Ngày âm lịch<input name="tiec.b.lunar" placeholder="Tức ngày ... tháng ... năm ..."></label>
+    <label class="w">Tên nhà hàng / nơi tổ chức<input name="tiec.b.venue" placeholder="Nhà hàng ..."></label>
+    <label class="w">Địa chỉ<input name="tiec.b.addr"></label>
+    <label class="w">Link Google Maps (tuỳ chọn)<input name="tiec.b.map" inputmode="url" placeholder="https://maps.app.goo.gl/..."></label>
+   </div></div>
   </div>
  </section>
 
@@ -262,7 +277,7 @@ const update=()=>{clearTimeout(tm);tm=setTimeout(async()=>{
 },300)};
 wide.addEventListener('change',update);
 
-const fill=d=>{
+const fill=d=>{d=norm(d);
  $$('#f [name]').forEach(i=>{const v=get(d,i.name);i.value=Array.isArray(v)?v.join('\n'):(v??'')});
  for(const k in LISTS)$('#'+k).innerHTML=(d[k]||[]).map(ROW[k]).join('');
  thumbs();update()};
@@ -271,10 +286,11 @@ const flash=t=>{$('#msg').textContent=t;clearTimeout(flash.t);flash.t=setTimeout
 
 $('#f').addEventListener('input',e=>{if(e.target.closest('.imgs,.im'))thumbs();update()});
 $('#f').addEventListener('click',e=>{if(e.target.matches('.del')){e.target.closest('.item').remove();update()}});
-$('#addRite').onclick=()=>{$('#rites').insertAdjacentHTML('beforeend',ROW.rites({at:$('[name=at]').value}));$('#rites').lastElementChild.querySelector('input').focus();update()};
+$('#addRite').onclick=()=>{$('#rites').insertAdjacentHTML('beforeend',ROW.rites({at:$('[name="tiec.g.at"]').value}));$('#rites').lastElementChild.querySelector('input').focus();update()};
 $('#addProg').onclick=()=>{$('#prog').insertAdjacentHTML('beforeend',ROW.prog({}));$('#prog').lastElementChild.querySelector('input').focus();update()};
 const copy=async(v,ok='Đã sao chép link')=>{try{await navigator.clipboard.writeText(v)}catch(e){const t=document.createElement('textarea');t.value=v;document.body.append(t);t.select();const done=document.execCommand('copy');t.remove();if(!done){flash('Trình duyệt không cho sao chép');return}}flash(ok)};
 $$('.copy').forEach(b=>b.onclick=()=>copy(short));
+$$('[data-q]').forEach(b=>b.onclick=()=>copy(short+b.dataset.q,'Đã sao chép link '+b.textContent.replace('Sao chép link ','')));
 $('#copyl').onclick=async()=>copy(base+'#'+await encodeWedding(read()));
 $('#dl').onclick=()=>copy(JSON.stringify(read(),null,1)+'\n','Đã sao chép nội dung, giờ dán vào thiep.json trên GitHub');
 $('#gsCopy').onclick=()=>copy($('#gs').value,'Đã sao chép mã Apps Script');

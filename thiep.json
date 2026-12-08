@@ -8,12 +8,6 @@
   "f": "Trần Ngô Thùy Nhi"
  },
  "mono": "",
- "at": "2026-12-27T11:30",
- "welcome": "11:00",
- "lunar": "Tức ngày 19 tháng 11 năm Bính Ngọ",
- "venue": "Nhà hàng tiệc cưới Cung Điện Ngọc",
- "addr": "88 Láng Hạ, Đống Đa, Hà Nội",
- "map": "",
  "gf": {
   "dad": "Ông Phạm Văn Hùng",
   "mom": "Bà Đặng Thị Mai",
@@ -87,5 +81,25 @@
    "#1c1a1a"
   ]
  },
- "api": "https://script.google.com/macros/s/AKfycbwd5CAjUEXFDd_CmK42hUU_NunTH8-Zh-VEcv0A3MYUj_UQJbcypvFMMiLq1079xkdy/exec"
+ "api": "https://script.google.com/macros/s/AKfycbwd5CAjUEXFDd_CmK42hUU_NunTH8-Zh-VEcv0A3MYUj_UQJbcypvFMMiLq1079xkdy/exec",
+ "tiec": {
+  "g": {
+   "t": "Tiệc Thành Hôn",
+   "at": "2026-12-27T11:30",
+   "welcome": "11:00",
+   "lunar": "Tức ngày 19 tháng 11 năm Bính Ngọ",
+   "venue": "Nhà hàng tiệc cưới Cung Điện Ngọc",
+   "addr": "88 Láng Hạ, Đống Đa, Hà Nội",
+   "map": ""
+  },
+  "b": {
+   "t": "Tiệc Vu Quy",
+   "at": "2026-12-26T17:30",
+   "welcome": "17:00",
+   "lunar": "Tức ngày 18 tháng 11 năm Bính Ngọ",
+   "venue": "Trung tâm tiệc cưới Hoa Sen",
+   "addr": "15 Trần Duy Hưng, Cầu Giấy, Hà Nội",
+   "map": ""
+  }
+ }
 }

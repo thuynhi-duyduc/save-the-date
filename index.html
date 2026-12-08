@@ -129,8 +129,16 @@ button:focus-visible,a:focus-visible,.cover:focus-visible{outline:2px solid #c98
 
 /* party */
 .party .sc.full{font-size:clamp(36px,10.5vw,46px);margin:12px 0 4px}
-.day{font:400 92px/1 var(--cap);color:var(--wine);margin:8px 0 0}
-.month{font:italic 26px var(--tx);color:var(--wine);margin:0 0 18px}
+/* mỗi tiệc một khung thiệp nhỏ: nhãn bên, tên tiệc, thứ | ngày | tháng */
+.pt{position:relative;margin:44px 2px 0;padding:34px 16px 26px;background:#fbf7f0;border:1px solid #c9ad8a;box-shadow:inset 0 0 0 5px #fbf7f0,inset 0 0 0 6px #c9ad8a77,0 10px 24px rgba(90,40,30,.08)}
+.pt .pk{position:absolute;top:-13px;left:50%;transform:translateX(-50%);margin:0;padding:5px 18px;background:var(--wine);color:#fbefe9;font:400 12px/1.2 var(--cap);letter-spacing:.22em;text-transform:uppercase;white-space:nowrap}
+.pt h3{font:400 40px/1.15 var(--sc);color:var(--wine);margin:2px 0 16px}
+.dl{display:grid;grid-template-columns:1fr auto 1fr;align-items:center;gap:12px;color:var(--wine)}
+.dl span{padding:8px 0;border-block:1px solid #6a1b2a55;font:400 13px var(--cap);letter-spacing:.14em;text-transform:uppercase}
+.dl b{font:400 64px/1 var(--cap)}
+.pt .yr{font:400 17px var(--cap);letter-spacing:.32em;color:var(--wine);margin:8px 0 14px}
+.pt .venue{margin-top:12px}
+.pt .ad{color:var(--mut);margin:2px 0 0}
 .at b{font-weight:700}
 .lunar{font-style:italic;color:var(--mut)}
 .venue{font-size:19px;color:var(--wine);margin-top:16px;line-height:1.45}
@@ -337,13 +345,7 @@ dialog .x{position:absolute;right:6px;top:6px;width:44px;height:44px;border:0;ba
  <section class="sec party" id="tiec" style="padding-top:24px">
   <p class="cap">Tiệc cưới</p>
   <h2 class="sc full"><span data-t="gf"></span><br>&amp; <span data-t="bf"></span></h2>
-  <p class="day" data-t="day"></p>
-  <p class="month" data-t="mline"></p>
-  <p class="cap at">Vào lúc <b data-t="time"></b>, <span data-t="wd"></span></p>
-  <p class="lunar" data-t="lunar"></p>
-  <p class="lunar" data-t="welcome"></p>
-  <p class="venue"><span data-t="venue"></span><br><span data-t="addr"></span></p>
-  <a class="go" id="vmap" target="_blank" rel="noopener">Chỉ đường →</a>
+  <div id="parties"></div>
   <div id="ritesBlock">
    <h2 class="h2 big" style="margin-top:56px">Các nghi lễ</h2>
    <div id="rites"></div>
@@ -398,6 +400,7 @@ dialog .x{position:absolute;right:6px;top:6px;width:44px;height:44px;border:0;ba
    <p>Cô dâu chú rể rất mong được đón bạn. Hãy cho chúng mình biết bạn có đến được không nhé.</p>
    <form id="rf">
     <label class="v" for="rn">Tên của bạn</label><input class="in" id="rn" placeholder="Nhập tên của bạn*" required autocomplete="name">
+    <div id="rpw"><label class="v" for="rp">Bạn dự tiệc nào?</label><select class="in" id="rp"></select></div>
     <button type="button" class="opt" data-v="yes" aria-pressed="false">Mình sẽ đến</button>
     <button type="button" class="opt" data-v="no" aria-pressed="false">Rất tiếc, mình không đến được</button>
     <label class="v" for="rg">Số người đi cùng</label>
@@ -453,7 +456,10 @@ const wd=p=>W[new Date(Date.UTC(p.y,p.m-1,p.d)).getUTCDay()];
 const ini=s=>(String(s||'').trim().split(/\s+/).pop()||'').charAt(0);
 const PH='<svg aria-hidden="true"><use href="#cpl"/></svg>',WALLS=['#c9b8a4','#8d7a6b','#b7a08c','#d4c6b4','#a48f7c'];
 const store=(k,v)=>{try{if(v===undefined)return JSON.parse(localStorage.getItem(k)||'null');localStorage.setItem(k,JSON.stringify(v))}catch(e){return null}};
-let D=SAMPLE,T=0;
+let D=SAMPLE,T=0,PS=[],MP={};
+// ?nha=trai / ?nha=gai: link riêng chỉ hiện tiệc của một bên
+const SIDE=({trai:'g',gai:'b'})[new URLSearchParams(location.search).get('nha')]||'';
+const PK={g:['Nhà trai','Tiệc Thành Hôn'],b:['Nhà gái','Tiệc Vu Quy']};
 
 const cv=$('#cover');
 const open=()=>{if(cv.classList.contains('open'))return;cv.classList.add('open');setTimeout(()=>{cv.classList.add('gone');document.body.classList.remove('locked')},rm?0:2500)};
@@ -481,23 +487,29 @@ const drawW=async()=>{const api=API();WL=api?[]:store(wkey()+':w')||[];paintW();
  if(api)try{const r=await fetch(api).then(r=>r.json());if(Array.isArray(r)&&api===API()){WL=r;paintW()}}catch(e){}};
 
 const render=d=>{
- D=d;const p=parts(d.at),ok=p.ok,g=d.g||{},b=d.b||{},gf=d.gf||{},bf=d.bf||{},im=d.img||{};
- const where=[d.venue,d.addr].filter(Boolean).join(', ');
+ d=norm(d);D=d;const g=d.g||{},b=d.b||{},gf=d.gf||{},bf=d.bf||{},im=d.img||{};
+ const all=parties(d),own=all.filter(x=>x.k===SIDE),ps=own.length?own:all,tOf=q=>q.ok?Date.UTC(q.y,q.m-1,q.d,q.h-7,q.mi):0;
+ // ngày chính (đếm ngược, lịch, lưu lịch) = tiệc sắp tới gần nhất, qua hết thì tiệc cuối
+ const mp=ps.find(x=>tOf(parts(x.at))>Date.now())||ps[ps.length-1]||{},p=parts(mp.at),ok=p.ok;PS=ps;MP=p;
+ const where=[mp.venue,mp.addr].filter(Boolean).join(', ');
  const V={gn:g.n,gf:g.f||g.n,bn:b.n,bf:b.f||b.n,mono:d.mono||ini(g.n)+ini(b.n),
-  dot:ok?`${p2(p.d)}.${p2(p.m)}.${p.y}`:'',day:ok?p.d:'',mline:ok?`tháng ${p.m} năm ${p.y}`:'',
-  time:`${p2(p.h)}:${p2(p.mi)}`,wd:ok?wd(p):'',lunar:d.lunar?`(${d.lunar})`:'',welcome:d.welcome?`Đón khách: ${d.welcome}`:'',
-  venue:d.venue,addr:d.addr,gfd:gf.dad,gfm:gf.mom,gfa:gf.addr,bfd:bf.dad,bfm:bf.mom,bfa:bf.addr,
+  dot:ok?`${p2(p.d)}.${p2(p.m)}.${p.y}`:'',gfd:gf.dad,gfm:gf.mom,gfa:gf.addr,bfd:bf.dad,bfm:bf.mom,bfa:bf.addr,
   st:d.story?.t,sp:d.story?.p,cal1:ok?`Tháng ${p.m} ${p.y}`:'',cal2:ok?`Tháng ${p.m} năm ${p.y}`:'',dress:d.dress?.t};
  $$('[data-t]').forEach(e=>e.textContent=V[e.dataset.t]??'');
  document.title=`Thiệp cưới ${V.gn||''} & ${V.bn||''}`;
  $('.main').style.setProperty('--k',Math.min(1,10/Math.max(String(V.gn||'').length,String(V.bn||'').length,1)));
- $('#vmap').href=mapUrl(d.map,where);$('#vmap').hidden=!where;
+
+ $('#parties').innerHTML=ps.map(x=>{const q=parts(x.at),w=[x.venue,x.addr].filter(Boolean).join(', ');
+  return `<article class="pt"><p class="pk">${PK[x.k][0]}</p><h3>${esc(x.t||PK[x.k][1])}</h3>${q.ok?`<div class="dl"><span>${wd(q)}</span><b>${p2(q.d)}</b><span>Tháng ${q.m}</span></div><p class="yr">${q.y}</p><p class="cap at">Vào lúc <b>${p2(q.h)}:${p2(q.mi)}</b>${x.welcome?` · Đón khách ${esc(x.welcome)}`:''}</p>`:''}${x.lunar?`<p class="lunar">(${esc(x.lunar)})</p>`:''}${x.venue?`<p class="venue">${esc(x.venue)}</p>`:''}${x.addr?`<p class="ad">${esc(x.addr)}</p>`:''}${w||x.map?`<a class="go" href="${esc(mapUrl(x.map,w))}" target="_blank" rel="noopener">Chỉ đường →</a>`:''}</article>`}).join('');
+ $('#rpw').hidden=ps.length<2;
+ $('#rp').innerHTML=ps.map(x=>{const q=parts(x.at);return `<option>${esc(PK[x.k][0]+(q.ok?` · ${p2(q.d)}.${p2(q.m)}`:''))}</option>`}).join('');
 
  $$('.cal').forEach(el=>{if(!ok){el.innerHTML='';return}
   const f=new Date(Date.UTC(p.y,p.m-1,1)).getUTCDay(),n=new Date(Date.UTC(p.y,p.m,0)).getUTCDate();
   let h=el.hasAttribute('data-head')?['CN','T2','T3','T4','T5','T6','T7'].map(x=>`<b>${x}</b>`).join(''):'';
   h+='<i></i>'.repeat(f);
-  for(let k=1;k<=n;k++)h+=k===p.d?`<span class="hd">${k}</span>`:`<span>${k}</span>`;
+  const hd=new Set(ps.map(x=>parts(x.at)).filter(q=>q.ok&&q.y===p.y&&q.m===p.m).map(q=>q.d));
+  for(let k=1;k<=n;k++)h+=hd.has(k)?`<span class="hd">${k}</span>`:`<span>${k}</span>`;
   el.innerHTML=h});
 
  const rites=(d.rites||[]).filter(r=>r.n||r.pl||r.addr);
@@ -519,7 +531,7 @@ const render=d=>{
  $('#giftBlock').hidden=$$('.genv').every(x=>x.hidden);
  $$('.sw i').forEach((x,k)=>{const c=d.dress?.c?.[k]||'';x.hidden=!/^#[0-9a-f]{6}$/i.test(c);if(!x.hidden)x.style.background=c});
 
- T=ok?Date.UTC(p.y,p.m-1,p.d,p.h-7,p.mi):0;tick();
+ T=tOf(p);tick();
  $('#gcal').hidden=!ok;
  if(ok){const s=Date.UTC(p.y,p.m-1,p.d,p.h,p.mi),fm=t=>{const z=new Date(t);return `${z.getUTCFullYear()}${p2(z.getUTCMonth()+1)}${p2(z.getUTCDate())}T${p2(z.getUTCHours())}${p2(z.getUTCMinutes())}00`};
   $('#gcal').href='https://calendar.google.com/calendar/render?action=TEMPLATE&text='+encodeURIComponent(`Đám cưới ${V.gn} & ${V.bn}`)+`&dates=${fm(s)}/${fm(s+4*36e5)}&ctz=Asia/Ho_Chi_Minh&location=`+encodeURIComponent(where)}
@@ -548,12 +560,12 @@ $('#gb').addEventListener('submit',async e=>{e.preventDefault();const n=$('#gn')
  b.disabled=false});
 
 let rv='';
-$$('.opt').forEach(b=>b.onclick=()=>{rv=b.dataset.v;$$('.opt').forEach(x=>x.setAttribute('aria-pressed',String(x===b)));$('#rg').disabled=rv==='no'});
-$('#rf').addEventListener('submit',async e=>{e.preventDefault();const n=$('#rn').value.trim(),m=$('#rmsg'),p=parts(D.at);
+$$('.opt').forEach(b=>b.onclick=()=>{rv=b.dataset.v;$$('.opt').forEach(x=>x.setAttribute('aria-pressed',String(x===b)));$('#rg').disabled=$('#rp').disabled=rv==='no'});
+$('#rf').addEventListener('submit',async e=>{e.preventDefault();const n=$('#rn').value.trim(),m=$('#rmsg'),p=MP;
  if(!rv){m.textContent='Bạn chọn giúp mình “sẽ đến” hay “không đến được” nhé.';return}
- const g=rv==='yes'?$('#rg').value:'',b=$('#rf .btn');b.disabled=true;
- try{await send('r',{n,rv,g})}catch(e){m.textContent='Chưa gửi được, bạn thử lại giúp mình nhé.';b.disabled=false;return}
- b.disabled=false;store(wkey()+':rsvp',{n,rv,g,at:Date.now()});
+ const g=rv==='yes'?$('#rg').value:'',pt=rv==='yes'&&PS.length?(PS.length>1?$('#rp').value:PK[PS[0].k][0]):'',b=$('#rf .btn');b.disabled=true;
+ try{await send('r',{n,rv,g,p:pt})}catch(e){m.textContent='Chưa gửi được, bạn thử lại giúp mình nhé.';b.disabled=false;return}
+ b.disabled=false;store(wkey()+':rsvp',{n,rv,g,p:pt,at:Date.now()});
  m.textContent=rv==='yes'?`Cảm ơn ${n}! Hẹn gặp bạn${p.ok?` ngày ${p.d}.${p.m}`:''} nhé.`:`Cảm ơn ${n} đã báo, chúng mình sẽ nhớ bạn lắm.`});
 
 const dlg=$('#gift');

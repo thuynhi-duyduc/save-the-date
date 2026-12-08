@@ -2,7 +2,7 @@
 // Trang "Lời chúc" và "Tham dự" tự được tạo khi có khách gửi lần đầu.
 const TABS = {
   w: ['Lời chúc', ['Thời gian', 'Tên', 'Lời chúc']],
-  r: ['Tham dự', ['Thời gian', 'Tên', 'Tham dự', 'Số người']]
+  r: ['Tham dự', ['Thời gian', 'Tên', 'Tham dự', 'Số người', 'Tiệc']]
 };
 
 function tab(k) {
@@ -21,7 +21,7 @@ function doPost(e) {
   lock.waitLock(10000);
   try {
     if (p.type === 'w' && p.n && p.t) tab('w').appendRow([new Date(), clean(p.n), clean(p.t)]);
-    if (p.type === 'r' && p.n) tab('r').appendRow([new Date(), clean(p.n), p.rv === 'yes' ? 'Sẽ đến' : 'Không đến được', clean(p.g)]);
+    if (p.type === 'r' && p.n) tab('r').appendRow([new Date(), clean(p.n), p.rv === 'yes' ? 'Sẽ đến' : 'Không đến được', clean(p.g), clean(p.p)]);
   } finally {
     lock.releaseLock();
   }

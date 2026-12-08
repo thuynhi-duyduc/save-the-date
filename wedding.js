@@ -5,12 +5,10 @@ const SAMPLE = {
   g: { n: 'Đức Anh', f: 'Phạm Đức Anh' },
   b: { n: 'Khánh Linh', f: 'Vũ Khánh Linh' },
   mono: 'AL',
-  at: '2026-12-27T11:30',
-  welcome: '11:00',
-  lunar: 'Tức ngày 19 tháng 11 năm Bính Ngọ',
-  venue: 'Nhà hàng tiệc cưới Cung Điện Ngọc',
-  addr: '88 Láng Hạ, Đống Đa, Hà Nội',
-  map: '',
+  tiec: {
+    g: { t: 'Tiệc Thành Hôn', at: '2026-12-27T11:30', welcome: '11:00', lunar: 'Tức ngày 19 tháng 11 năm Bính Ngọ', venue: 'Nhà hàng tiệc cưới Cung Điện Ngọc', addr: '88 Láng Hạ, Đống Đa, Hà Nội', map: '' },
+    b: { t: 'Tiệc Vu Quy', at: '2026-12-26T17:30', welcome: '17:00', lunar: 'Tức ngày 18 tháng 11 năm Bính Ngọ', venue: 'Trung tâm tiệc cưới Hoa Sen', addr: '15 Trần Duy Hưng, Cầu Giấy, Hà Nội', map: '' }
+  },
   gf: { dad: 'Ông Phạm Văn Hùng', mom: 'Bà Đặng Thị Mai', addr: 'Số 12 phố Hàng Bông, Hoàn Kiếm, Hà Nội' },
   bf: { dad: 'Ông Vũ Quang Minh', mom: 'Bà Lê Thị Lan', addr: 'Số 48 ngõ 66 Láng Hạ, Đống Đa, Hà Nội' },
   rites: [
@@ -66,4 +64,17 @@ function mapUrl(link, query) {
 function parts(s) {
   const [y, m, d, h, mi] = String(s || '').split(/\D/).map(Number);
   return { y, m, d, h: h || 0, mi: mi || 0, ok: !!(y && m && d) };
+}
+
+// Tiệc nhà trai (g) và nhà gái (b). Dữ liệu cũ chỉ có một tiệc nằm ngoài cùng → chuyển thành tiệc nhà trai.
+function norm(d) {
+  if (!d || d.tiec || !(d.at || d.venue)) return d;
+  const { at, welcome, lunar, venue, addr, map, ...r } = d;
+  return { ...r, tiec: { g: { at, welcome, lunar, venue, addr, map } } };
+}
+// Các tiệc có ngày hoặc địa điểm, tiệc sớm hơn đứng trước.
+function parties(d) {
+  const t = norm(d).tiec || {};
+  return ['g', 'b'].map(k => ({ ...t[k], k })).filter(x => x.at || x.venue)
+    .sort((a, b) => String(a.at || '~').localeCompare(String(b.at || '~')));
 }
