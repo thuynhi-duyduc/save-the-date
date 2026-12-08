@@ -16,7 +16,7 @@
    "lunar": "Tức ngày 26 tháng 11 năm Bính Ngọ",
    "venue": "Nhà hàng tiệc cưới Bình Minh sảnh Biển Xanh",
    "addr": "211 Lê Lợi - Phường Phan Thiết - Tỉnh Lâm Đồng",
-   "map": "google.com/maps?mstk=AUtExfCGa3h6ASGw2FWXTGHUglLJl8_iOP0E_U…8&fb=1&gl=vn&sa=X&ftid=0x3176838de20e4bcb:0xe4bb58718187cb6b"
+   "map": "google.com/maps?mstk=AUtExfCGa3h6ASGw2FWXTGHUglLJl8_iOP0E_Umz4k4fzbYAykGdFQqiPt6LWcjhwoX-wCwFR7QgJQfJH21keqIa-blBX-PFX2W1THrOn0XiFE9rYQvwTkWgol2zLMQ9XlGAwWFUexGEzLJthTC5Lg_ZQCgeMgD5bao&hl=vi&pvq=Cg0vZy8xMWh6amd4YmQwShVuaMOgIGjDoG5nIGLDrG5oIG1pbmiAAQGQAQE&fvr=1&vet=10CAAQoqAOahcKEwigzvHdgMSYAxUAAAAAHQAAAAAQDg..i&cs=0&um=1&ie=UTF-8&fb=1&gl=vn&sa=X&ftid=0x3176838de20e4bcb:0xe4bb58718187cb6b"
   },
   "b": {
    "t": "Tiệc Vu Quy",
@@ -25,7 +25,7 @@
    "lunar": "Tức ngày 25 tháng 11 năm Bính Ngọ",
    "venue": "Trung tâm tiệc cưới An Khang 1",
    "addr": "05B Nguyễn Công Trứ - Lagi - Lâm Đồng",
-   "map": "google.com/maps?mstk=AUtExfBxwdPhT580mo4vDnlhvVCCcR7hJOHXI4…8&fb=1&gl=vn&sa=X&ftid=0x3175c971b3316ff3:0x72906b159b1b1953"
+   "map": "google.com/maps?mstk=AUtExfBxwdPhT580mo4vDnlhvVCCcR7hJOHXI4Eq6y21_mncxC7huJmMU8p8R3xuYevknHUTjNGJsq1FR6vO20X0Zo60jFERue5QYiJn1XbPNvoFkOZ6tbOtkAKSJcbIQmMRx3uCW6Wy3Q50JAquag2XIQyxH2QwWJ5CoO0xC677PuvtAlywxOwHK7VFKZMs1I0T67QvvaV9oCdIliknC7u56ypitr6IgHI1-Af4jxFfpZWJ94q0YKkXvab9dGROzFG_wYug-OhYon2xhkZrrbSVeMBV&hl=vi&pvq=Cg0vZy8xMXJic2doZnluShNuaGEgaGFuZyBhbiBraGFuZyAxgAEBkAEB&fvr=1&vet=10CAAQoqAOahcKEwjw8Ya2gcSYAxUAAAAAHQAAAAAQBg..i&cs=0&um=1&ie=UTF-8&fb=1&gl=vn&sa=X&ftid=0x3175c971b3316ff3:0x72906b159b1b1953"
   }
  },
  "gf": {
@@ -43,57 +43,14 @@
   "p": "Chúng mình gặp nhau vào một ngày rất bình thường, rồi cùng đi qua những mùa thương nhớ. Giờ đây, chúng mình muốn cùng nhau viết tiếp những trang đẹp nhất."
  },
  "img": {
-  "env": "https://drive.google.com/file/d/1mRrmk5z4jvMAjQzal2JgipEbaa4JeBkt/view?usp=drive_link",
-  "oval": "https://drive.google.com/file/d/1TjL7BO1eVaEOWCOt9CiWrdZibeARRTzO/view?usp=drive_link",
-  "pol": "https://drive.google.com/file/d/1CmUPE2zyGFQ2T8iBxb4l2Y0oWAVm9mey/view?usp=drive_link",
+  "env": "https://drive.google.com/file/d/1voGvy9ppN_WcnI-Q1bt3L9zwCADJCEKC/view?usp=sharing",
+  "oval": "https://drive.google.com/file/d/1br-sYdu0QiOMbxczXGMVuu47ovjO_TgN/view?usp=drive_link",
+  "pol": "https://drive.google.com/file/d/1XWFmxVubEzQuGW2lfwzUP6M0wKqXuGd1/view?usp=drive_link",
   "end": "https://drive.google.com/file/d/1deq_pP1DNRkAkBrdd_aEArzBDk2Ji5-d/view?usp=drive_link",
-  "album": []
- },
- "api": "https://script.google.com/macros/s/AKfycbwd5CAjUEXFDd_CmK42hUU_NunTH8-Zh-VEcv0A3MYUj_UQJbcypvFMMiLq1079xkdy/exec",
- "bank": {
-  "g": {
-   "bk": "Vietcombank",
-   "no": "0621000405228",
-   "nm": "THAI DUY DUC",
-   "qr": "https://thuynhi-duyduc.github.io/save-the-date/qr/vcb.svg"
-  },
-  "b": {
-   "bk": "Techcombank",
-   "no": "1907 1687 0230 19",
-"nm": "TRAN NGO THUY NHI",
-   "qr": "https://thuynhi-duyduc.github.io/save-the-date/qr/tcb.svg"
-  }
- },
- "dress": {
-  "t": "Trang phục dự tiệc tông đỏ vang, kem hoặc đen",
-  "c": [
-   "#5e1624",
-   "#f1e7d8",
-   "#1c1a1a"
+  "album": [
+   "https://drive.google.com/file/d/1XcQYKmAFJQ8OUWmxlZXJppo7lifiD2K7/view?usp=drive_link",
+   "https://drive.google.com/file/d/1juYnlfisqzscAK8DxCjAd9SzVcQUsYLV/view?usp=sharing",
+   "https://drive.google.com/file/d/1wiuRroAzKAx2d9p_LEVK-NeaV51P8w8b/view?usp=drive_link",
+   "https://drive.google.com/file/d/1PI5jXOhqP8yU64-CzLVFhgCjbQ8m_QEK/view?usp=sharing"
   ]
  },
- "rites": [
-  {
-   "n": "Thánh lễ Hôn phối",
-   "at": "2027-01-02T04:30",
-   "pl": "Thánh đường Giáo xứ Thanh Xuân",
-   "addr": "60 Nguyễn Ngọc Ky, Phước Hội, Lâm Đồng",
-   "map": "https://www.google.com/maps/place/Gi%C3%A1o+x%E1%BB%A9+Than…hhx3b5g4?entry=ttu&g_ep=EgoyMDI2MTIwNi4wIKXMDSoASAFQAw%3D%3D"
-  },
-  {
-   "n": "Lễ Vu Quy",
-   "at": "2027-01-02T08:00",
-   "pl": "Tư gia nhà gái",
-   "addr": "KP3, Phước Hội, Lâm Đồng",
-   "map": ""
-  },
-  {
-   "n": "Lễ Thành Hôn",
-   "at": "2027-01-03T08:00",
-   "pl": "Tư gia nhà gái",
-   "addr": "KP3, Phước Hội, Lâm Đồng",
-   "map": ""
-  }
- ],
- "prog": []
-}
