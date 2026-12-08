@@ -1,64 +1,55 @@
 {
  "g": {
   "n": "Duy Đức",
-  "f": "Thái Duy Đức"
+  "f": "Giuse Thái Duy Đức"
  },
  "b": {
   "n": "Thùy Nhi",
-  "f": "Trần Ngô Thùy Nhi"
+  "f": "Têrêsa Trần Ngô Thùy Nhi"
  },
  "mono": "",
+ "tiec": {
+  "g": {
+   "t": "Tiệc Thành Hôn",
+   "at": "2027-01-03T11:30",
+   "welcome": "11:00",
+   "lunar": "Tức ngày 26 tháng 11 năm Bính Ngọ",
+   "venue": "Nhà hàng tiệc cưới Bình Minh sảnh Biển Xanh",
+   "addr": "211 Lê Lợi - Phường Phan Thiết - Tỉnh Lâm Đồng",
+   "map": "google.com/maps?mstk=AUtExfCGa3h6ASGw2FWXTGHUglLJl8_iOP0E_U…8&fb=1&gl=vn&sa=X&ftid=0x3176838de20e4bcb:0xe4bb58718187cb6b"
+  },
+  "b": {
+   "t": "Tiệc Vu Quy",
+   "at": "2027-01-02T11:30",
+   "welcome": "11:00",
+   "lunar": "Tức ngày 25 tháng 11 năm Bính Ngọ",
+   "venue": "Trung tâm tiệc cưới An Khang 1",
+   "addr": "05B Nguyễn Công Trứ - Lagi - Lâm Đồng",
+   "map": "google.com/maps?mstk=AUtExfBxwdPhT580mo4vDnlhvVCCcR7hJOHXI4…8&fb=1&gl=vn&sa=X&ftid=0x3175c971b3316ff3:0x72906b159b1b1953"
+  }
+ },
  "gf": {
-  "dad": "Ông Phạm Văn Hùng",
-  "mom": "Bà Đặng Thị Mai",
-  "addr": "Số 12 phố Hàng Bông, Hoàn Kiếm, Hà Nội"
+  "dad": "Ông Thái Duy Tài",
+  "mom": "Bà Nguyễn Thị Lân",
+  "addr": "Xóm Đồng Xuân, Quan Thành, Nghệ An"
  },
  "bf": {
-  "dad": "Ông Vũ Quang Minh",
-  "mom": "Bà Lê Thị Lan",
-  "addr": "Số 48 ngõ 66 Láng Hạ, Đống Đa, Hà Nội"
+  "dad": "Ông Giuse Trần Giáo",
+  "mom": "Bà Anna Ngô Thị Mỹ Hoa",
+  "addr": "KP3, Phước Hội, Lâm Đồng"
  },
- "rites": [
-  {
-   "n": "Lễ Vu Quy",
-   "at": "2026-12-27T08:00",
-   "pl": "Tư gia nhà gái",
-   "addr": "Số 48 ngõ 66 Láng Hạ, Đống Đa, Hà Nội",
-   "map": ""
-  },
-  {
-   "n": "Thánh lễ Hôn phối",
-   "at": "2026-12-27T09:30",
-   "pl": "Nhà thờ Lớn Hà Nội",
-   "addr": "40 Nhà Chung, Hoàn Kiếm, Hà Nội",
-   "map": ""
-  }
- ],
- "prog": [
-  {
-   "t": "11:00",
-   "d": "Đón khách"
-  },
-  {
-   "t": "11:30",
-   "d": "Lễ cưới & khai tiệc"
-  },
-  {
-   "t": "12:30",
-   "d": "Giao lưu & chụp ảnh cùng cô dâu chú rể"
-  }
- ],
  "story": {
   "t": "Và những ngày sau,\nvẫn cùng nhau.",
   "p": "Chúng mình gặp nhau vào một ngày rất bình thường, rồi cùng đi qua những mùa thương nhớ. Giờ đây, chúng mình muốn cùng nhau viết tiếp những trang đẹp nhất."
  },
  "img": {
-  "env": "",
-  "oval": "",
-  "pol": "",
-  "end": "",
+  "env": "https://drive.google.com/file/d/1mRrmk5z4jvMAjQzal2JgipEbaa4JeBkt/view?usp=drive_link",
+  "oval": "https://drive.google.com/file/d/1TjL7BO1eVaEOWCOt9CiWrdZibeARRTzO/view?usp=drive_link",
+  "pol": "https://drive.google.com/file/d/1CmUPE2zyGFQ2T8iBxb4l2Y0oWAVm9mey/view?usp=drive_link",
+  "end": "https://drive.google.com/file/d/1deq_pP1DNRkAkBrdd_aEArzBDk2Ji5-d/view?usp=drive_link",
   "album": []
  },
+ "api": "https://script.google.com/macros/s/AKfycbwd5CAjUEXFDd_CmK42hUU_NunTH8-Zh-VEcv0A3MYUj_UQJbcypvFMMiLq1079xkdy/exec",
  "bank": {
   "g": {
    "bk": "Vietcombank",
@@ -69,7 +60,7 @@
   "b": {
    "bk": "Techcombank",
    "no": "1907 1687 0230 19",
-   "nm": "TRAN NGO THUY NHI",
+"nm": "TRAN NGO THUY NHI",
    "qr": "https://thuynhi-duyduc.github.io/save-the-date/qr/tcb.svg"
   }
  },
@@ -81,25 +72,28 @@
    "#1c1a1a"
   ]
  },
- "api": "https://script.google.com/macros/s/AKfycbwd5CAjUEXFDd_CmK42hUU_NunTH8-Zh-VEcv0A3MYUj_UQJbcypvFMMiLq1079xkdy/exec",
- "tiec": {
-  "g": {
-   "t": "Tiệc Thành Hôn",
-   "at": "2026-12-27T11:30",
-   "welcome": "11:00",
-   "lunar": "Tức ngày 19 tháng 11 năm Bính Ngọ",
-   "venue": "Nhà hàng tiệc cưới Cung Điện Ngọc",
-   "addr": "88 Láng Hạ, Đống Đa, Hà Nội",
+ "rites": [
+  {
+   "n": "Thánh lễ Hôn phối",
+   "at": "2027-01-02T04:30",
+   "pl": "Thánh đường Giáo xứ Thanh Xuân",
+   "addr": "60 Nguyễn Ngọc Ky, Phước Hội, Lâm Đồng",
+   "map": "https://www.google.com/maps/place/Gi%C3%A1o+x%E1%BB%A9+Than…hhx3b5g4?entry=ttu&g_ep=EgoyMDI2MTIwNi4wIKXMDSoASAFQAw%3D%3D"
+  },
+  {
+   "n": "Lễ Vu Quy",
+   "at": "2027-01-02T08:00",
+   "pl": "Tư gia nhà gái",
+   "addr": "KP3, Phước Hội, Lâm Đồng",
    "map": ""
   },
-  "b": {
-   "t": "Tiệc Vu Quy",
-   "at": "2026-12-26T17:30",
-   "welcome": "17:00",
-   "lunar": "Tức ngày 18 tháng 11 năm Bính Ngọ",
-   "venue": "Trung tâm tiệc cưới Hoa Sen",
-   "addr": "15 Trần Duy Hưng, Cầu Giấy, Hà Nội",
+  {
+   "n": "Lễ Thành Hôn",
+   "at": "2027-01-03T08:00",
+   "pl": "Tư gia nhà gái",
+   "addr": "KP3, Phước Hội, Lâm Đồng",
    "map": ""
   }
- }
+ ],
+ "prog": []
 }
