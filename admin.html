@@ -244,6 +244,8 @@ const ROW={
 const get=(o,p)=>p.split('.').reduce((a,k)=>a?.[k],o);
 const set=(o,p,v)=>{const ks=p.split('.'),l=ks.pop();ks.reduce((a,k)=>a[k]??={},o)[l]=v};
 const base=new URL('index.html',location.href).href,short=new URL('./',location.href).href;
+// xem thử: thêm ?pv=... (cố định trong lần mở admin này) để trình duyệt tải bản thiệp mới nhất, không dùng bản cũ đã lưu
+const pv=base+'?pv='+Date.now();
 $('#short').value=short;
 // trang chạy trên <tài khoản>.github.io/<repo>/ thì trỏ nút sang file thiep.json của repo đó
 const gh=location.hostname.match(/^([\w-]+)\.github\.io$/),repo=location.pathname.split('/')[1];
@@ -272,8 +274,9 @@ const update=()=>{clearTimeout(tm);tm=setTimeout(async()=>{
  try{localStorage.setItem(KEY,JSON.stringify(d));$('#saved').textContent='Đã lưu nháp lúc '+new Date().toLocaleTimeString('vi-VN',{hour:'2-digit',minute:'2-digit'})}
  catch(e){$('#saved').textContent='Trình duyệt không cho lưu nháp'}
  const link=base+'#'+await encodeWedding(d);
- $('#link').value=link;$('#open').href=link;$('#len').textContent=link.length.toLocaleString('vi-VN')+' ký tự';
- const fr=$('#pv');if(wide.matches&&fr.dataset.src!==link){fr.dataset.src=link;fr.src=link}
+ const look=pv+link.slice(base.length);
+ $('#link').value=link;$('#open').href=look;$('#len').textContent=link.length.toLocaleString('vi-VN')+' ký tự';
+ const fr=$('#pv');if(wide.matches&&fr.dataset.src!==look){fr.dataset.src=look;fr.src=look}
 },300)};
 wide.addEventListener('change',update);
 
