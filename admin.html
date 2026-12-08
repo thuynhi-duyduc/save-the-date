@@ -1,0 +1,294 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Quản trị thiệp cưới</title>
+<meta name="robots" content="noindex">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;500&family=Be+Vietnam+Pro:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+/* VOICE work tool, calm
+   IDEA the invitation's own paper and wine, as a tidy order form with the card beside it
+   PICTURE the live invitation in a phone frame, right of the form
+   COLOUR cream ground #f5eee5, white cards, wine #6a1b2a actions, deep wine header #4b101b
+   TYPE Playfair Display headings + Be Vietnam Pro fields
+   LAYOUT laptop: form left, sticky phone preview right; phone: one column, preview opens in a new tab */
+:root{color-scheme:light;--wine:#6a1b2a;--deep:#4b101b;--bg:#f5eee5;--card:#fffaf4;--line:#e2d2c3;--ink:#33231f;--mut:#7a6461;--bad:#b3261e}
+*{box-sizing:border-box;min-width:0}
+[hidden]{display:none!important}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 'Be Vietnam Pro',system-ui,sans-serif}
+header{position:sticky;top:0;z-index:5;background:var(--deep);color:#f6e9e2;padding:10px max(4vw,16px);display:flex;flex-wrap:wrap;align-items:center;gap:10px 12px}
+header h1{font:500 24px/1.1 'Playfair Display',Georgia,serif;margin:0 auto 0 0}
+.btn{min-height:44px;padding:10px 18px;border-radius:999px;border:1px solid transparent;background:var(--wine);color:#fbefe9;font:500 15px/1 'Be Vietnam Pro',system-ui,sans-serif;cursor:pointer;text-decoration:none;display:inline-flex;align-items:center;gap:6px;white-space:nowrap}
+.btn:hover{background:#7d2334}
+header .btn{background:#f6e9e2;color:var(--deep)}
+header .btn.ghost{background:transparent;color:#f6e9e2;border-color:#f6e9e266}
+.btn.line{background:#fff;color:var(--wine);border-color:var(--line)}
+.btn:focus-visible,input:focus,textarea:focus,select:focus,summary:focus-visible{outline:2px solid #c98a96;outline-offset:2px}
+.warn{margin:0;padding:10px max(4vw,16px);background:#fff3cd;color:#5c4400;font-size:14px}
+.wrap{display:grid;grid-template-columns:minmax(0,1fr);gap:28px;max-width:1240px;margin:0 auto;padding:22px max(4vw,16px) 60px}
+@media(min-width:980px){.wrap{grid-template-columns:minmax(0,1fr) 400px}}
+.card{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:20px;margin-bottom:18px}
+.card h2{font:500 22px/1.2 'Playfair Display',Georgia,serif;color:var(--wine);margin:0 0 4px}
+.help{color:var(--mut);font-size:14px;margin:0 0 14px}
+.g2{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(220px,100%),1fr));gap:12px 16px}
+.w{grid-column:1/-1}
+label{display:grid;gap:4px;font-size:14px;font-weight:500;color:var(--mut);align-content:start}
+input,textarea,select{width:100%;font:16px/1.4 'Be Vietnam Pro',system-ui,sans-serif;color:var(--ink);background:#fff;border:1px solid var(--line);border-radius:8px;padding:10px 12px;min-height:44px}
+textarea{resize:vertical}
+input[type=color]{padding:4px;cursor:pointer}
+h3{font-size:15px;margin:18px 0 8px;color:var(--ink)}
+.item{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(200px,100%),1fr));gap:10px 14px;padding:14px;border:1px solid var(--line);border-radius:10px;margin-bottom:10px;background:#fff}
+.item.p{grid-template-columns:120px minmax(0,1fr) auto;align-items:end}
+.del{min-height:44px;padding:8px 14px;border:1px solid var(--line);border-radius:999px;background:none;color:var(--wine);cursor:pointer;font:inherit;font-size:14px;justify-self:start;align-self:end}
+.add{width:100%;min-height:44px;border:1px dashed #c9b3a2;border-radius:10px;background:none;color:var(--wine);font:500 15px 'Be Vietnam Pro',system-ui,sans-serif;cursor:pointer}
+.add:hover,.del:hover{background:#6a1b2a0d}
+.lrow{display:flex;gap:10px}
+.lrow input{font-size:14px;color:var(--mut);background:#f8f2ea}
+.meta{font-size:13px;color:var(--mut);margin:8px 0 0}
+.meta b{color:var(--wine);font-weight:500}
+details{margin-top:14px;font-size:15px}
+summary{cursor:pointer;color:var(--wine);font-weight:500;min-height:32px}
+details .lrow{margin-top:10px;flex-wrap:wrap}
+.im{display:grid;grid-template-columns:minmax(0,1fr) 64px;gap:12px;align-items:end;margin-bottom:12px}
+.tw{width:64px;height:64px;border-radius:8px;background:#efe5da;position:relative;overflow:hidden;border:1px solid var(--line)}
+.tw img{width:100%;height:100%;object-fit:cover;display:block}
+.tw.bad{border-color:var(--bad)}
+.tw.bad::after{content:"Lỗi";position:absolute;inset:0;display:grid;place-items:center;color:var(--bad);font-size:13px;font-weight:600;background:#fff0f0}
+.alb{display:flex;flex-wrap:wrap;gap:8px;margin-top:10px}
+.steps{margin:0 0 14px;padding-left:20px;color:var(--mut);font-size:14px}
+.steps li{margin-bottom:2px}
+.sw{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}
+.pv{position:sticky;top:84px;align-self:start}
+.phone{width:395px;max-width:100%;margin:0 auto;border:10px solid #1d1416;border-radius:42px;overflow:hidden;background:#3a0c15;box-shadow:0 20px 40px rgba(60,20,20,.25)}
+.phone iframe{display:block;width:100%;height:min(780px,calc(100vh - 150px));border:0}
+.pv p{text-align:center;font-size:13px;color:var(--mut);margin:10px 0 0}
+@media(max-width:979px){.pv{display:none}}
+@media(max-width:520px){.item.p{grid-template-columns:96px minmax(0,1fr)}.item.p .del{grid-column:1/-1}header h1{font-size:20px}}
+</style>
+</head>
+<body>
+<header>
+ <h1>Quản trị thiệp cưới</h1>
+ <a class="btn ghost" id="open" target="_blank" rel="noopener">Xem thử ↗</a>
+ <button class="btn copy" type="button">Sao chép link gửi khách</button>
+</header>
+<p class="warn" id="warn" hidden>Bạn đang mở trang này từ máy tính. Link gửi khách chỉ dùng được khi 3 file index.html, admin.html, wedding.js đã được đưa lên hosting.</p>
+
+<div class="wrap">
+<form id="f" autocomplete="off" onsubmit="return false">
+ <section class="card">
+  <h2>Link gửi khách</h2>
+  <div class="lrow"><input id="short" readonly aria-label="Link gửi khách"><button class="btn copy" type="button">Sao chép</button></div>
+  <p class="help" style="margin-top:12px">Link này hiện thiệp <b>đã đăng</b>. Mọi thay đổi bên dưới tự lưu nháp trên máy; muốn khách thấy bản mới thì: <b>1.</b> bấm <b>Sao chép nội dung thiệp</b>, <b>2.</b> bấm <b>Mở thiep.json trên GitHub</b>, bấm vào ô nội dung, chọn hết (Ctrl+A / ⌘+A), dán (Ctrl+V / ⌘+V), rồi bấm <b>Commit changes</b>. Khoảng 1 phút sau link tự cập nhật.</p>
+  <div class="lrow" style="flex-wrap:wrap"><button class="btn" type="button" id="dl">Sao chép nội dung thiệp</button><a class="btn line" id="up" target="_blank" rel="noopener">Mở thiep.json trên GitHub ↗</a></div>
+  <p class="meta"><span id="saved"></span> <b id="msg" role="status"></b></p>
+  <details>
+   <summary>Link xem thử bản đang sửa (dùng được ngay, không cần đăng)</summary>
+   <div class="lrow"><input id="link" readonly aria-label="Link xem thử"><button class="btn line" type="button" id="copyl">Sao chép</button></div>
+   <p class="meta"><span id="len"></span></p>
+  </details>
+  <details>
+   <summary>Sửa lại thiệp đã gửi, hoặc bắt đầu lại</summary>
+   <div class="lrow"><input id="imp" placeholder="Dán link thiệp cũ vào đây" aria-label="Link thiệp cũ"><button class="btn line" type="button" id="impBtn">Mở để sửa</button></div>
+   <div class="lrow"><button class="btn line" type="button" id="reset">Bắt đầu lại từ thiệp mẫu</button></div>
+  </details>
+ </section>
+
+ <section class="card">
+  <h2>Cô dâu &amp; chú rể</h2>
+  <div class="g2">
+   <label>Tên gọi chú rể<input name="g.n" placeholder="Đức Anh"></label>
+   <label>Họ tên đầy đủ chú rể<input name="g.f" placeholder="Phạm Đức Anh"></label>
+   <label>Tên gọi cô dâu<input name="b.n" placeholder="Khánh Linh"></label>
+   <label>Họ tên đầy đủ cô dâu<input name="b.f" placeholder="Vũ Khánh Linh"></label>
+   <label>Chữ trên con dấu sáp<input name="mono" maxlength="3" placeholder="Để trống: tự lấy chữ cái đầu"></label>
+  </div>
+ </section>
+
+ <section class="card">
+  <h2>Tiệc cưới</h2>
+  <div class="g2">
+   <label>Ngày giờ tiệc<input type="datetime-local" name="at"></label>
+   <label>Giờ đón khách<input type="time" name="welcome"></label>
+   <label class="w">Ngày âm lịch<input name="lunar" placeholder="Tức ngày 19 tháng 11 năm Bính Ngọ"></label>
+   <label>Tên nhà hàng / nơi tổ chức<input name="venue"></label>
+   <label>Địa chỉ<input name="addr"></label>
+   <label class="w">Link Google Maps (tuỳ chọn, để trống thì tìm theo địa chỉ)<input name="map" inputmode="url" placeholder="https://maps.app.goo.gl/..."></label>
+  </div>
+ </section>
+
+ <section class="card">
+  <h2>Gia đình hai bên</h2>
+  <div class="g2">
+   <div><h3>Nhà trai</h3><div class="g2"><label>Bố<input name="gf.dad" placeholder="Ông ..."></label><label>Mẹ<input name="gf.mom" placeholder="Bà ..."></label><label class="w">Địa chỉ<input name="gf.addr"></label></div></div>
+   <div><h3>Nhà gái</h3><div class="g2"><label>Bố<input name="bf.dad" placeholder="Ông ..."></label><label>Mẹ<input name="bf.mom" placeholder="Bà ..."></label><label class="w">Địa chỉ<input name="bf.addr"></label></div></div>
+  </div>
+ </section>
+
+ <section class="card">
+  <h2>Các nghi lễ</h2>
+  <p class="help">Lễ Vu Quy, Lễ Thành Hôn, Thánh lễ Hôn phối ở nhà thờ… Thêm bao nhiêu lễ cũng được, xoá hết thì thiệp ẩn mục này.</p>
+  <div id="rites"></div>
+  <button type="button" class="add" id="addRite">+ Thêm nghi lễ</button>
+ </section>
+
+ <section class="card">
+  <h2>Chương trình tiệc</h2>
+  <div id="prog"></div>
+  <button type="button" class="add" id="addProg">+ Thêm mốc giờ</button>
+ </section>
+
+ <section class="card">
+  <h2>Câu chuyện</h2>
+  <div class="g2">
+   <label class="w">Tiêu đề viết tay (xuống dòng bằng Enter)<textarea name="story.t" rows="2"></textarea></label>
+   <label class="w">Đoạn kể<textarea name="story.p" rows="4"></textarea></label>
+  </div>
+ </section>
+
+ <section class="card imgs">
+  <h2>Hình ảnh</h2>
+  <ol class="steps">
+   <li>Mở ảnh trên Google Drive, bấm <b>Chia sẻ</b>.</li>
+   <li>Ở “Quyền truy cập chung” chọn <b>Bất kỳ ai có đường liên kết</b>.</li>
+   <li>Bấm <b>Sao chép đường liên kết</b> rồi dán vào ô. Ô nào trống, thiệp dùng hình minh hoạ.</li>
+  </ol>
+  <div class="im"><label>Ảnh trong phong bì (đầu thiệp)<input name="img.env" inputmode="url" placeholder="https://drive.google.com/file/d/..."></label><span class="tw"><img alt=""></span></div>
+  <div class="im"><label>Ảnh khung oval (câu chuyện)<input name="img.oval" inputmode="url"></label><span class="tw"><img alt=""></span></div>
+  <div class="im"><label>Ảnh polaroid “Chúng mình”<input name="img.pol" inputmode="url"></label><span class="tw"><img alt=""></span></div>
+  <div class="im"><label>Ảnh khung cuối thiệp<input name="img.end" inputmode="url"></label><span class="tw"><img alt=""></span></div>
+  <label>Album ảnh cưới (mỗi dòng một link)<textarea name="img.album" rows="5" placeholder="https://drive.google.com/file/d/...&#10;https://drive.google.com/file/d/..."></textarea></label>
+  <div class="alb" id="alb"></div>
+ </section>
+
+ <section class="card">
+  <h2>Lời chúc &amp; xác nhận tham dự</h2>
+  <p class="help">Dán link ứng dụng web Google Apps Script để lời chúc và xác nhận của khách đổ về Google Sheet của bạn (trang “Lời chúc” và “Tham dự”). Để trống thì chỉ lưu trên máy của khách.</p>
+  <label>Link Apps Script (kết thúc bằng /exec)<input name="api" inputmode="url" placeholder="https://script.google.com/macros/s/.../exec"></label>
+  <details>
+   <summary>Cách lấy link (làm một lần, khoảng 3 phút)</summary>
+   <ol class="steps">
+    <li>Mở Google Sheet của bạn, chọn <b>Tiện ích mở rộng → Apps Script</b>.</li>
+    <li>Xoá hết mã có sẵn, dán mã bên dưới vào, bấm <b>Lưu</b>.</li>
+    <li>Bấm <b>Triển khai → Tùy chọn triển khai mới</b>, chọn loại <b>Ứng dụng web</b>. Thực thi với tư cách: <b>Tôi</b>; Người có quyền truy cập: <b>Bất kỳ ai</b>. Bấm <b>Triển khai</b> rồi cấp quyền.</li>
+    <li>Sao chép <b>URL ứng dụng web</b> và dán vào ô ở trên.</li>
+   </ol>
+   <textarea id="gs" rows="8" readonly spellcheck="false" style="font:13px/1.5 ui-monospace,Menlo,monospace"></textarea>
+   <div class="lrow" style="margin-top:10px"><button class="btn line" type="button" id="gsCopy">Sao chép mã</button></div>
+  </details>
+ </section>
+
+ <section class="card">
+  <h2>Hộp mừng cưới</h2>
+  <p class="help">Để trống số tài khoản của bên nào thì thiệp ẩn phong bì bên đó. Trống cả hai thì ẩn cả mục. Ảnh mã QR nên là ảnh đã cắt gọn, chỉ còn mã (chia sẻ như ảnh ở mục Hình ảnh).</p>
+  <div class="g2">
+   <div><h3>Chú rể</h3><div class="g2"><label>Ngân hàng<input name="bank.g.bk"></label><label>Số tài khoản<input name="bank.g.no" inputmode="numeric"></label><label class="w">Chủ tài khoản<input name="bank.g.nm"></label><div class="im w"><label>Link ảnh mã QR<input name="bank.g.qr" inputmode="url" placeholder="https://drive.google.com/file/d/..."></label><span class="tw"><img alt=""></span></div></div></div>
+   <div><h3>Cô dâu</h3><div class="g2"><label>Ngân hàng<input name="bank.b.bk"></label><label>Số tài khoản<input name="bank.b.no" inputmode="numeric"></label><label class="w">Chủ tài khoản<input name="bank.b.nm"></label><div class="im w"><label>Link ảnh mã QR<input name="bank.b.qr" inputmode="url" placeholder="https://drive.google.com/file/d/..."></label><span class="tw"><img alt=""></span></div></div></div>
+  </div>
+ </section>
+
+ <section class="card">
+  <h2>Dress code</h2>
+  <div class="g2">
+   <label class="w">Lời nhắn<input name="dress.t"></label>
+  </div>
+  <div class="sw" style="margin-top:12px">
+   <label>Màu 1<input type="color" name="dress.c.0"></label>
+   <label>Màu 2<input type="color" name="dress.c.1"></label>
+   <label>Màu 3<input type="color" name="dress.c.2"></label>
+  </div>
+ </section>
+</form>
+
+<aside class="pv">
+ <div class="phone"><iframe id="pv" title="Xem trước thiệp"></iframe></div>
+ <p>Xem trước trực tiếp. Chạm phong bì để mở thiệp.</p>
+</aside>
+</div>
+
+<script src="wedding.js"></script>
+<script>
+{
+const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
+const esc=s=>String(s??'').replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';');
+const KEY='thiep-admin-draft';
+const LISTS={rites:['n','at','pl','addr','map'],prog:['t','d']};
+const ROW={
+ rites:r=>`<div class="item">
+  <label>Tên lễ<input data-f="n" value="${esc(r.n)}" placeholder="Thánh lễ Hôn phối"></label>
+  <label>Ngày giờ<input type="datetime-local" data-f="at" value="${esc(r.at)}"></label>
+  <label>Nơi tổ chức<input data-f="pl" value="${esc(r.pl)}" placeholder="Nhà thờ Lớn Hà Nội"></label>
+  <label>Địa chỉ<input data-f="addr" value="${esc(r.addr)}"></label>
+  <label class="w">Link Google Maps (tuỳ chọn)<input data-f="map" value="${esc(r.map)}" inputmode="url" placeholder="https://maps.app.goo.gl/..."></label>
+  <button type="button" class="del">Xoá lễ này</button></div>`,
+ prog:r=>`<div class="item p"><label>Giờ<input type="time" data-f="t" value="${esc(r.t)}"></label><label>Nội dung<input data-f="d" value="${esc(r.d)}" placeholder="Đón khách"></label><button type="button" class="del">Xoá</button></div>`
+};
+const get=(o,p)=>p.split('.').reduce((a,k)=>a?.[k],o);
+const set=(o,p,v)=>{const ks=p.split('.'),l=ks.pop();ks.reduce((a,k)=>a[k]??={},o)[l]=v};
+const base=new URL('index.html',location.href).href,short=new URL('./',location.href).href;
+$('#short').value=short;
+// trang chạy trên <tài khoản>.github.io/<repo>/ thì trỏ nút sang file thiep.json của repo đó
+const gh=location.hostname.match(/^([\w-]+)\.github\.io$/),repo=location.pathname.split('/')[1];
+if(gh&&repo&&!repo.includes('.'))$('#up').href=`https://github.com/${gh[1]}/${repo}/edit/main/thiep.json`;else $('#up').hidden=true;
+const wide=matchMedia('(min-width:980px)');
+$('#warn').hidden=location.protocol!=='file:';
+
+const read=()=>{const d={};
+ $$('#f [name]').forEach(i=>set(d,i.name,i.name==='img.album'?i.value.split(/\s+/).filter(Boolean):i.value.trim()));
+ d.dress.c=[0,1,2].map(k=>d.dress.c[k]);
+ for(const k in LISTS)d[k]=[...$('#'+k).children].map(r=>Object.fromEntries(LISTS[k].map(f=>[f,r.querySelector(`[data-f="${f}"]`).value.trim()])));
+ return d};
+
+const thumb=(img,u)=>{const w=img.parentNode,s=imgUrl(u);w.classList.remove('bad');
+ img.onerror=()=>{const f=imgFallback(u);if(f&&img.src!==f)img.src=f;else w.classList.add('bad')};
+ if(s){if(img.src!==s)img.src=s}else img.removeAttribute('src')};
+const thumbs=()=>{
+ $$('.im').forEach(r=>thumb(r.querySelector('img'),r.querySelector('input').value));
+ const al=$('[name="img.album"]').value.split(/\s+/).filter(Boolean);
+ if($('#alb').childElementCount!==al.length)$('#alb').innerHTML=al.map(()=>'<span class="tw"><img alt=""></span>').join('');
+ $$('#alb img').forEach((im,i)=>thumb(im,al[i]))};
+
+let tm;
+const update=()=>{clearTimeout(tm);tm=setTimeout(async()=>{
+ const d=read();
+ try{localStorage.setItem(KEY,JSON.stringify(d));$('#saved').textContent='Đã lưu nháp lúc '+new Date().toLocaleTimeString('vi-VN',{hour:'2-digit',minute:'2-digit'})}
+ catch(e){$('#saved').textContent='Trình duyệt không cho lưu nháp'}
+ const link=base+'#'+await encodeWedding(d);
+ $('#link').value=link;$('#open').href=link;$('#len').textContent=link.length.toLocaleString('vi-VN')+' ký tự';
+ const fr=$('#pv');if(wide.matches&&fr.dataset.src!==link){fr.dataset.src=link;fr.src=link}
+},300)};
+wide.addEventListener('change',update);
+
+const fill=d=>{
+ $$('#f [name]').forEach(i=>{const v=get(d,i.name);i.value=Array.isArray(v)?v.join('\n'):(v??'')});
+ for(const k in LISTS)$('#'+k).innerHTML=(d[k]||[]).map(ROW[k]).join('');
+ thumbs();update()};
+
+const flash=t=>{$('#msg').textContent=t;clearTimeout(flash.t);flash.t=setTimeout(()=>$('#msg').textContent='',3000)};
+
+$('#f').addEventListener('input',e=>{if(e.target.closest('.imgs,.im'))thumbs();update()});
+$('#f').addEventListener('click',e=>{if(e.target.matches('.del')){e.target.closest('.item').remove();update()}});
+$('#addRite').onclick=()=>{$('#rites').insertAdjacentHTML('beforeend',ROW.rites({at:$('[name=at]').value}));$('#rites').lastElementChild.querySelector('input').focus();update()};
+$('#addProg').onclick=()=>{$('#prog').insertAdjacentHTML('beforeend',ROW.prog({}));$('#prog').lastElementChild.querySelector('input').focus();update()};
+const copy=async(v,ok='Đã sao chép link')=>{try{await navigator.clipboard.writeText(v)}catch(e){const t=document.createElement('textarea');t.value=v;document.body.append(t);t.select();const done=document.execCommand('copy');t.remove();if(!done){flash('Trình duyệt không cho sao chép');return}}flash(ok)};
+$$('.copy').forEach(b=>b.onclick=()=>copy(short));
+$('#copyl').onclick=async()=>copy(base+'#'+await encodeWedding(read()));
+$('#dl').onclick=()=>copy(JSON.stringify(read(),null,1)+'\n','Đã sao chép nội dung, giờ dán vào thiep.json trên GitHub');
+$('#gsCopy').onclick=()=>copy($('#gs').value,'Đã sao chép mã Apps Script');
+fetch('apps-script.gs').then(r=>r.ok?r.text():'').then(t=>{$('#gs').value=t}).catch(()=>{});
+$('#impBtn').onclick=async()=>{const h=$('#imp').value.trim().split('#')[1];
+ if(!h){flash('Link này không có dữ liệu thiệp');return}
+ try{fill(await decodeWedding(h));$('#imp').value='';flash('Đã mở thiệp để sửa')}catch(e){flash('Không đọc được link này')}};
+$('#reset').onclick=()=>{if(confirm('Xoá nháp hiện tại và bắt đầu lại từ thiệp mẫu?'))fill(SAMPLE)};
+
+let start=null;
+try{start=JSON.parse(localStorage.getItem(KEY))}catch(e){}
+// máy này chưa có nháp thì mở bản đang đăng (thiep.json)
+(start?Promise.resolve(start):fetch('thiep.json',{cache:'no-cache'}).then(r=>r.ok?r.json():null).catch(()=>null)).then(d=>fill(d||SAMPLE));
+}
+</script>
+</body>
+</html>

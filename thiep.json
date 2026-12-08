@@ -1,0 +1,91 @@
+{
+ "g": {
+  "n": "Duy Đức",
+  "f": "Thái Duy Đức"
+ },
+ "b": {
+  "n": "Thùy Nhi",
+  "f": "Trần Ngô Thùy Nhi"
+ },
+ "mono": "",
+ "at": "2026-12-27T11:30",
+ "welcome": "11:00",
+ "lunar": "Tức ngày 19 tháng 11 năm Bính Ngọ",
+ "venue": "Nhà hàng tiệc cưới Cung Điện Ngọc",
+ "addr": "88 Láng Hạ, Đống Đa, Hà Nội",
+ "map": "",
+ "gf": {
+  "dad": "Ông Phạm Văn Hùng",
+  "mom": "Bà Đặng Thị Mai",
+  "addr": "Số 12 phố Hàng Bông, Hoàn Kiếm, Hà Nội"
+ },
+ "bf": {
+  "dad": "Ông Vũ Quang Minh",
+  "mom": "Bà Lê Thị Lan",
+  "addr": "Số 48 ngõ 66 Láng Hạ, Đống Đa, Hà Nội"
+ },
+ "rites": [
+  {
+   "n": "Lễ Vu Quy",
+   "at": "2026-12-27T08:00",
+   "pl": "Tư gia nhà gái",
+   "addr": "Số 48 ngõ 66 Láng Hạ, Đống Đa, Hà Nội",
+   "map": ""
+  },
+  {
+   "n": "Thánh lễ Hôn phối",
+   "at": "2026-12-27T09:30",
+   "pl": "Nhà thờ Lớn Hà Nội",
+   "addr": "40 Nhà Chung, Hoàn Kiếm, Hà Nội",
+   "map": ""
+  }
+ ],
+ "prog": [
+  {
+   "t": "11:00",
+   "d": "Đón khách"
+  },
+  {
+   "t": "11:30",
+   "d": "Lễ cưới & khai tiệc"
+  },
+  {
+   "t": "12:30",
+   "d": "Giao lưu & chụp ảnh cùng cô dâu chú rể"
+  }
+ ],
+ "story": {
+  "t": "Và những ngày sau,\nvẫn cùng nhau.",
+  "p": "Chúng mình gặp nhau vào một ngày rất bình thường, rồi cùng đi qua những mùa thương nhớ. Giờ đây, chúng mình muốn cùng nhau viết tiếp những trang đẹp nhất."
+ },
+ "img": {
+  "env": "",
+  "oval": "",
+  "pol": "",
+  "end": "",
+  "album": []
+ },
+ "bank": {
+  "g": {
+   "bk": "Vietcombank",
+   "no": "0621000405228",
+   "nm": "THAI DUY DUC",
+   "qr": "https://thuynhi-duyduc.github.io/save-the-date/qr/vcb.svg"
+  },
+  "b": {
+   "bk": "Techcombank",
+   "no": "1907 1687 0230 19",
+   "nm": "TRAN NGO THUY NHI",
+   "qr": "https://thuynhi-duyduc.github.io/save-the-date/qr/tcb.svg"
+  }
+ },
+ "dress": {
+  "t": "Trang phục dự tiệc tông đỏ vang, kem hoặc đen",
+  "c": [
+   "#5e1624",
+   "#f1e7d8",
+   "#1c1a1a"
+  ]
+ },
+ "api": "https://script.google.com/macros/s/AKfycbwd5CAjUEXFDd_CmK42hUU_NunTH8-Zh-VEcv0A3MYUj_UQJbcypvFMMiLq1079xkdy/exec"
+}
