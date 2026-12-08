@@ -229,7 +229,7 @@ details .lrow{margin-top:10px;flex-wrap:wrap}
 </aside>
 </div>
 
-<!-- đổi ?v= mỗi lần sửa wedding.js để trình duyệt của khách không dùng bản cũ đã lưu --><script src="wedding.js?v=2"></script>
+<!-- đổi ?v= mỗi lần sửa wedding.js để trình duyệt của khách không dùng bản cũ đã lưu --><script src="wedding.js?v=3"></script>
 <script>
 {
 const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
@@ -282,14 +282,15 @@ const thumbs=()=>{
  if($('#alb').childElementCount!==al.length)$('#alb').innerHTML=al.map(()=>'<span class="tw"><img alt=""></span>').join('');
  $$('#alb img').forEach((im,i)=>thumb(im,al[i]))};
 
-let tm,PUB=null;
+let tm,PUB=null,BAD=false;
 const update=()=>{clearTimeout(tm);tm=setTimeout(async()=>{
  const d=read();
  try{localStorage.setItem(KEY,JSON.stringify(d));$('#saved').textContent='Đã lưu nháp lúc '+new Date().toLocaleTimeString('vi-VN',{hour:'2-digit',minute:'2-digit'})}
  catch(e){$('#saved').textContent='Trình duyệt không cho lưu nháp'}
  const link=base+'#'+await encodeWedding(d);
  const look=pv+link.slice(base.length);
- if(PUB!==null){const same=PUB===canon(d);$('#pubst').className='pub'+(same?'':' no');
+ if(BAD){$('#pubst').className='pub no';$('#pubst').textContent='✕ File thiep.json trên GitHub đang BỊ LỖI (bị cắt mất một đoạn), nên khách đang thấy thiệp MẪU. Bấm “Sao chép nội dung thiệp”, mở thiep.json trên GitHub, bấm vào ô nội dung, ⌘A (chọn hết) rồi ⌘V dán đè, xong Commit.'}
+ else if(PUB!==null){const same=PUB===canon(d);$('#pubst').className='pub'+(same?'':' no');
   $('#pubst').textContent=same?'✓ Khách đang thấy đúng bản này.':'● Bản đang sửa CHƯA đăng: link gửi khách vẫn hiện bản cũ. Làm 2 bước bên dưới để đăng (đăng xong đợi 1–2 phút rồi tải lại trang này).'}
  $('#link').value=link;$('#open').href=look;$('#len').textContent=link.length.toLocaleString('vi-VN')+' ký tự';
  const fr=$('#pv');if(wide.matches&&fr.dataset.src!==look){fr.dataset.src=look;fr.src=look}
@@ -322,7 +323,7 @@ $('#reset').onclick=()=>{if(confirm('Xoá nháp hiện tại và bắt đầu l�
 let start=null;
 try{start=JSON.parse(localStorage.getItem(KEY))}catch(e){}
 // máy này chưa có nháp thì mở bản đang đăng (thiep.json)
-const pubP=fetch('thiep.json',{cache:'no-cache'}).then(r=>r.ok?r.json():null).catch(()=>null);
+const pubP=fetch('thiep.json',{cache:'no-cache'}).then(r=>r.ok?r.text():'').then(t=>{try{return t?JSON.parse(t):null}catch(e){BAD=true;return null}}).catch(()=>null);
 (start?Promise.resolve(start):pubP).then(d=>fill(d||SAMPLE));
 // so bản đang sửa với bản đã đăng (bỏ ô trống, không tính thứ tự) để báo khách đang thấy bản nào
 const prune=v=>Array.isArray(v)?v.map(prune):v&&typeof v==='object'?Object.fromEntries(Object.entries(v).map(([k,x])=>[k,prune(x)]).filter(([,x])=>x!==''&&x!=null&&!(typeof x==='object'&&!Object.keys(x).length)).sort()):v;

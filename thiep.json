@@ -54,3 +54,51 @@
    "https://drive.google.com/file/d/1PI5jXOhqP8yU64-CzLVFhgCjbQ8m_QEK/view?usp=sharing"
   ]
  },
+ "api": "https://script.google.com/macros/s/AKfycbwd5CAjUEXFDd_CmK42hUU_NunTH8-Zh-VEcv0A3MYUj_UQJbcypvFMMiLq1079xkdy/exec",
+ "bank": {
+  "g": {
+   "bk": "Vietcombank",
+   "no": "0621000405228",
+   "nm": "THAI DUY DUC",
+   "qr": "https://thuynhi-duyduc.github.io/save-the-date/qr/vcb.svg"
+  },
+  "b": {
+   "bk": "Techcombank",
+   "no": "1907 1687 0230 19",
+   "nm": "TRAN NGO THUY NHI",
+   "qr": "https://thuynhi-duyduc.github.io/save-the-date/qr/tcb.svg"
+  }
+ },
+ "dress": {
+  "t": "Trang phục dự tiệc tông đỏ vang, kem hoặc đen",
+  "c": [
+   "#5e1624",
+   "#f1e7d8",
+   "#1c1a1a"
+  ]
+ },
+ "rites": [
+  {
+   "n": "Thánh lễ Hôn phối",
+   "at": "2027-01-02T04:30",
+   "pl": "Thánh đường Giáo xứ Thanh Xuân",
+   "addr": "60 Nguyễn Ngọc Ky, Phước Hội, Lâm Đồng",
+   "map": ""
+  },
+  {
+   "n": "Lễ Vu Quy",
+   "at": "2027-01-02T08:00",
+   "pl": "Tư gia nhà gái",
+   "addr": "KP3, Phước Hội, Lâm Đồng",
+   "map": ""
+  },
+  {
+   "n": "Lễ Thành Hôn",
+   "at": "2027-01-03T08:00",
+   "pl": "Tư gia nhà gái",
+   "addr": "KP3, Phước Hội, Lâm Đồng",
+   "map": ""
+  }
+ ],
+ "prog": []
+}

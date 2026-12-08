@@ -56,8 +56,11 @@ function imgUrl(u) {
 }
 function imgFallback(u) { const id = _driveId(u); return id ? 'https://drive.google.com/thumbnail?id=' + id + '&sz=w1600' : ''; }
 
+// link dán thiếu https:// (google.com/maps?…) vẫn dùng được; link bị cắt (có dấu …) thì tìm theo địa chỉ
 function mapUrl(link, query) {
-  return /^https?:\/\//i.test(link || '') ? link : 'https://www.google.com/maps/search/?api=1&query=' + encodeURIComponent(query || '');
+  link = (link || '').trim();
+  if (link && !/^https?:\/\//i.test(link) && /^[\w-]+(\.[\w-]+)+\//.test(link)) link = 'https://' + link;
+  return /^https?:\/\//i.test(link) && !link.includes('…') ? link : 'https://www.google.com/maps/search/?api=1&query=' + encodeURIComponent(query || '');
 }
 
 // '2026-12-27T11:30' → các phần số, không phụ thuộc múi giờ của khách
